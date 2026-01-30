@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Google Form Submission</title>
+</head>
+<body>
+    <h2>Test Form Submission to Google Sheets</h2>
+    
+    <!-- This form will help you test the exact entry IDs -->
+    <form id="testForm">
+        <div>
+            <label>Name:</label>
+            <input type="text" id="name" value="Test Name" required>
+        </div>
+        <div>
+            <label>Email:</label>
+            <input type="email" id="email" value="test@example.com" required>
+        </div>
+        <div>
+            <label>Phone:</label>
+            <input type="tel" id="phone" value="1234567890" required>
+        </div>
+        <div>
+            <label>Course:</label>
+            <select id="course" required>
+                <option value="iit-jee">IIT-JEE</option>
+                <option value="neet">NEET</option>
+                <option value="eapcet">EAPCET</option>
+            </select>
+        </div>
+        <div>
+            <label>Message:</label>
+            <textarea id="message">Test message</textarea>
+        </div>
+        <button type="submit">Test Submit</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('testForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            const formId = '1FAIpQLSfnOlau9aa6mwjCf1Q94itzqrzb5Uw0SGkglTlj9ZR9VqyyZw';
+            
+            // Current entry IDs from your React app
+            formData.append('entry.1022036005', document.getElementById('name').value);
+            formData.append('entry.1296885950', document.getElementById('email').value);
+            formData.append('entry.208391542', document.getElementById('phone').value);
+            formData.append('entry.514281279', document.getElementById('course').value);
+            formData.append('entry.497267600', document.getElementById('message').value);
+            
+            try {
+                const response = await fetch(`https://docs.google.com/forms/d/e/${formId}/formResponse`, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: formData
+                });
+                
+                document.getElementById('result').innerHTML = '<p style="color: green;">Form submitted! Check your Google Sheets.</p>';
+                console.log('Form submitted successfully');
+            } catch (error) {
+                document.getElementById('result').innerHTML = '<p style="color: red;">Error: ' + error.message + '</p>';
+                console.error('Error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
